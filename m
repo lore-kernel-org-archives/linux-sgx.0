@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971636;
-	b=PnvzChdhsVHBm/DBRRxyDz3NT2khProgA07RXY6hZAkaL2bpukC+Xfw9lHdzr4TJQyfd
-	 0HnmdoOnnQIRncEUVVk1FWftomix7GyH8x9zuWBst9u7ewoe/9Xs9FjJgsXrDVuFBiUUu
-	 mmwEo9O1LLpzA8zQPOc3OYypc4YWyT7u43sj3zjOW+UGTvJtWmtCIjJUsnQRhumbvXz7p
-	 ZPQAutxg/bohltuZ3lEx8JR17z526g6Sw4Jo/3XNIIDk8vmaAEabdepj8FEUv0V09ihL/
-	 uJWZGKgPtfwtdZ58mZcm55FmXgcGyTLSDqhPkiFGxQxTHI/PN0g05X2dkdt4M02GlmA==
+	t=1796974431;
+	b=eJz9+rCSacFljuCaIoXsgsxKJ1adBrzLA7eY+WRkDEGDTRo9pwNELwnw0PsfbeK7G2tu
+	 5ny3146Vk33ZqMj3voCUGM0C92xmaUEa/rCZVHZg7Fg2yqArjbkdo2Ja7DJmDb6ver9q9
+	 28845dzzAL8LILc6eRHssVgKRzJwr/7GD74jU5NKjeIQhsWbO4aqDAg4tvl1R9JSRAjzi
+	 U3fN5iPHCM4Fb2dIMVNZx85li4N80gd3z/HDPu3P/GQpXZLtYJy5mC4bDWXR2M68FbXhY
+	 wDr7f77RSBOokTh4cJk3BNfwT1kJkWM/t5SNsLmBvK7IFRHCue6wvauHU8AwtVw9yAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971636;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
-	b=BgIQ6lVAj6rPjkLG3DVoGQV/o3XuiMwuFX12eC63X4ibm7ckzkki1kbsSJng4gpnd6RO
-	 ASSSJzKNm0/H0v8B4IDTyyTeb8fo9tAUb2vIq3Sca4/zfFeTT2Ba6qs2ybCkYKHN8WPxa
-	 sQE5Lb3QgtXqh7S34owUlp0QSSnvjlJCAfOJVwxO+B2rXbaO+xAAK9q9/H+82aYbIinHo
-	 r41qlvLM5b+hFZsyv1hDuIe8m5vtFiPQdXuMe13AKuJpJ9sNwF9/yKdHUjzLUezJyP+p6
-	 GKs/prwiG5ma7hegca8/pib2KitdU26NFsApcJCygTrN8yzzopJdkY3LcaD4Hesaldw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974431;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d2ohQeLT4hkitcCqAoc/NZs8Hlt+JYVN1ghH1k4fItE=;
+	b=fufTLD+/9cMxST0cdeSK6K1n9zjKLY9Ktqf3hhfH3d3oXOSIgZ4CXTbwyrSMvI1aBhkt
+	 K9DXSblY8AD6JwZczdfrRaKBhUfR3iEeMhX8TWm7YVGRrbQdgVp37GdJ7U7xP/u9m3W1Y
+	 C50wNFlw6Z3t70LsCn7VMnQrh3EC12kncZQAI8vXXhjFDOjpr/2f8OgU236t7VFU2YTKk
+	 dpAdPmck+bA1nFBpq199CNDjNTAPveLemSbp/Chxg2NGIzNNl7hSEDJVtoRV9/vHozjKF
+	 HZSjfluDmhfrQH5IwnjywZBMtfIrDcWsAXj8GXV+eyJ/IYcxVRog/TpKfh7rAjaOMGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RsoGH29H;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SyVG5LJw;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65347606A31D
-	for <linux-sgx@vger.kernel.org>; Fri, 11 Dec 2026 06:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65347606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75641606A325;
+	Fri, 11 Dec 2026 07:33:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75641606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RsoGH29H
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso2986497b3.2
-        for <linux-sgx@vger.kernel.org>; Thu, 10 Dec 2026 22:47:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SyVG5LJw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796971635; x=1797576435; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
-        b=RsoGH29HAhZZCIO5vcYYlSAFbUAiiYvsB78h4tSbXLVdUof6IlPC6FHKkNW7pplNRE
-         ZQU7kPoFYInxoK7w7MPIRQBnM63Yw+dXIiK5nDTIs79giRWWP3z6RrEwltFHmUDmN9I+
-         U5GOUDcdHdAbbP0OS5kGx84VyZ/g8aP/lTC5E=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796971635; x=1797576435;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
-        b=txC3uobrrgCdWWqvizZKTbGrE+n7q87ybtqwemST2guvFnrVj7LcRQOJgSQ3U5UUN4
-         iMYGq2Iz30V2Yr/c09Mdmynq/9kQaa24ejDydqxnvraUN0oRtU74d4t69zMFkcsUIXmH
-         k44+sY5SZZ2n+Nlza/bcSI+4A/fgKSWNKYGCzlJNqOqIzCx2XnADUpLfxHPSfUe3MXtq
-         JxH1tidSnIjGVBdhLuM+6F0cJc/qkxojCkgwWQdCLJbl+GhZropZ7Of848nBjVJHMY/r
-         GtB2fURBJih9HxUjU+jpIt6ve1VWRvR+zLS9C5OdFn5tNZuEREfOJAmaM28qUwj6Q2dH
-         Rv8Q==
-X-Forwarded-Encrypted: i=1; AL+hErEh0nSMWjfTd+SzEgsuj0DUnuS7Ls/G9EinGUOw/0XP3WkQadhLodEaBveQUQa/C3lCo58ErkxTwzI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95SZ8Sw/gZjk6gvhxTWRtrXbPkYLBBUBjnUxZPy8HhRIMEgZ6T
-	h1XcCTowpo3mrn3wSptgYQf7A+56P/6RRpYS16kZjrYBjdbLNFKEmOiLZGclCrJkRew=
-X-Gm-Gg: AZFdTZfQ+qmYXBAuPvMKRKAulu+f1pA5QTyhtfrw0RgaAnKJT1/kqtXW7Cxr2TyJje4
-	PZdzpcaoYsYzIPEOSKS07CSoFtXuglWK8hXjFMINtZeS3Ok1QhFhN9v2Jy30IU5tlVHgCLCILPW
-	gJ37e7TXIhRMgbvO3xsceR+vRoVfHeZkLxJKNo3AfjBgaSAsjnjDCDLnNNSSnt9SJL+dYwejLNo
-	rIrr0iNaJT2Sjb+GfB5a7HZhyfIxHuPm/0ZNk/lPSDL9MPtwkY9wuRH0w1tYpLX1rmKRt42+aRh
-	FEWX1/jyKV40wepF/lDM+nE7z7eMuFrZ1Tmeuoplc5Rz4AbNVw/RAF/tDGTynKnr1MHo7+gGejj
-	2wdtEZTLXkbI2lqLUL+vjhiNOwZbTkXzjwHPInLSfCbKvYd4pyEImW31cAGC4MolX5VqqvbAd6M
-	VhDePg9Ua5lbisKgmDsWO9LviMvzDpRT2stl/pODPCzbKhpmRqy42QdazG2OnrU+pGDcJvrVgSl
-	v4rcQWJ/lCf287D3Q2GH4vi7vh4seWlESJUjcZHYd+ZvUKPmzcpMy2Lq98fQC65jQFmvGshkn3u
-	sG8XZWup6s1pFrxiicqlqiRSvp7hYD6nRiO1q6bz8MvqeUFSehEt+sSSsi8eFkXmlBSvB6ZSc8z
-	hc4RVTML04y5ekoV0qke1UmkvZx1HCvMw/EGA5U31jhrJIwwWxGCk/e8ixwZgN05mIdZiz+xfT7
-	FKaz19ObO0V4XJZS9IoQ4viHAwtMDt0kRsUX84Lk2/j4b7xOKFcj9dmU4MHuv3+kteGsqgsYoOl
-	6CXMwZ+GYv/KQ8pQNw8
-X-Received: by 2002:a05:690c:dc8:b0:8b3:527b:d18f with SMTP id 00721157ae682-8b75ea81a88mr10012207b3.11.1796971635287;
-        Thu, 10 Dec 2026 22:47:15 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea5ff50sm6834687b3.4.2026.12.10.22.47.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:47:13 -0800 (PST)
-Date: Fri, 11 Dec 2026 01:47:10 -0500
-Message-ID: <d4e9284c8f2d445090054650cd1639ccf144c2f2.1796971445.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] x86/sgx: use the page walk API in
- sgx_encl_test_and_clear_young()
-To: Jarkko Sakkinen <jarkko@kernel.org>,
-    Thomas Gleixner <tglx@kernel.org>,
-    Ingo Molnar <mingo@redhat.com>,
-    Borislav Petkov <bp@alien8.de>,
-    x86@kernel.org
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
-    "H. Peter Anvin" <hpa@zytor.com>,
-    linux-sgx@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    "David Hildenbrand (Arm)" <david@kernel.org>,
-    "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-    linux-mm@kvack.org,
-    kernel-team@meta.com
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796974431; x=1828510431;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=d2ohQeLT4hkitcCqAoc/NZs8Hlt+JYVN1ghH1k4fItE=;
+  b=SyVG5LJwX1d6umBD0JNGjVFB+kBY+hrQOiwueV7nQTszpio7E8A2Axlg
+   yk4d7aIuQFs7yzT3Sv1Yd6upZevFmARruPlTd3y1AlXRbNf51eG7BV4Zd
+   jvUVVq8mzMY3rQsgMrHeoby0eRvabyigA9fXVZUMGm4YMIQsN5H78uX26
+   v3YOjj0ZD15Y1sG4H7sD5IiV7bbHMpzyonjnrK/yUSnhJSvuldlfII0BH
+   +mZEFoWyw74o2cjoJbSdgP6IkZown8jdHoOF21tfhjPUHS90+1ijTZohp
+   qJDVxkbFiVwvw6ldfBcIdoool4R+GCx9pdQ2nUNfCwzP4LLKz161/6z/I
+   Q==;
+X-CSE-ConnectionGUID: m6pje+9KQG2pygBf+y5rmQ==
+X-CSE-MsgGUID: 4hT35EnaQVu33d/PW2kvkg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5939563"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5939563"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:33:50 -0800
+X-CSE-ConnectionGUID: cDkh5/0qTle29uR0Bgh3Cw==
+X-CSE-MsgGUID: dlidUqfVRnabDkZLCGQArw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="7296025"
+Received: from rchatre-mobl4.amr.corp.intel.com (HELO [10.125.109.89]) ([10.125.109.89])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:33:49 -0800
+Message-ID: <d9244129-e92f-4d91-b73d-5a9f38663e5f@intel.com>
+Date: Thu, 10 Dec 2026 23:33:47 -0800
 X-Mailing-List: linux-sgx@vger.kernel.org
 List-Id: <linux-sgx.vger.kernel.org>
 List-Post: <mailto:linux-sgx@vger.kernel.org>
@@ -105,93 +73,71 @@ List-Unsubscribe: <mailto:linux-sgx+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sgx+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] x86/sgx: use the page walk API in
+ sgx_encl_test_and_clear_young()
+To: Chris Down <chris@chrisdown.name>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org
+Cc: Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin"
+ <hpa@zytor.com>, linux-sgx@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, linux-mm@kvack.org,
+ kernel-team@meta.com
+References: <d4e9284c8f2d445090054650cd1639ccf144c2f2.1796971445.git.chris@chrisdown.name>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <d4e9284c8f2d445090054650cd1639ccf144c2f2.1796971445.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-sgx_encl_test_and_clear_young() uses apply_to_page_range() to find the
-PTE for one enclave page and tests and clears the Accessed bit from it.
+On 12/10/26 22:47, Chris Down wrote:
+>  arch/x86/kernel/cpu/sgx/encl.c | 24 +++++++++++-------------
+>  1 file changed, 11 insertions(+), 13 deletions(-)
 
-This is pretty wasteful given an enclave page which has been added but
-not yet accessed through that mm may not have that yet, so
-sgx_reclaimer_age() ends up allocating page tables just to find out that
-the page is not young.
+No thanks. 2 lines of code saved for a completely untested patch.
 
-apply_to_page_range() is also an interface which we want to unexport and
-eventually get rid of, and the page walk API already does everything
-which is needed here.
-
-So let's use walk_page_range_vma() instead.
-
-Also while we're here, for a young page the function now returns 1 as
-the kernel doc says, it used to return _PAGE_ACCESSED. Callers don't
-care, but it seemed worth cleaning up.
-
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
-I don't immediately have a machine with SGX easily to hand so to check the
-conversion I ran sgx_encl_test_and_clear_young() and sgx_vma_fault() in a
-VM against a VMA set up like how sgx_mmap() does it, with an ordinary page
-behind it in place of an EPC page. Testing on real SGX definitely
-appreciated.
-
- arch/x86/kernel/cpu/sgx/encl.c | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
-
-diff --git a/arch/x86/kernel/cpu/sgx/encl.c b/arch/x86/kernel/cpu/sgx/encl.c
-index 3f0222d10f6e..38d96e06eb82 100644
---- a/arch/x86/kernel/cpu/sgx/encl.c
-+++ b/arch/x86/kernel/cpu/sgx/encl.c
-@@ -4,6 +4,7 @@
- #include <linux/lockdep.h>
- #include <linux/mm.h>
- #include <linux/mman.h>
-+#include <linux/pagewalk.h>
- #include <linux/shmem_fs.h>
- #include <linux/suspend.h>
- #include <linux/sched/mm.h>
-@@ -1109,20 +1110,17 @@ void sgx_encl_put_backing(struct sgx_backing *backing)
- }
- 
- static int sgx_encl_test_and_clear_young_cb(pte_t *ptep, unsigned long addr,
--					    void *data)
-+					    unsigned long next,
-+					    struct mm_walk *walk)
- {
--	pte_t pte;
--	int ret;
--
--	ret = pte_young(*ptep);
--	if (ret) {
--		pte = pte_mkold(*ptep);
--		set_pte_at((struct mm_struct *)data, addr, ptep, pte);
--	}
--
--	return ret;
-+	return ptep_test_and_clear_young(walk->vma, addr, ptep);
- }
- 
-+static const struct mm_walk_ops sgx_encl_test_and_clear_young_ops = {
-+	.pte_entry	= sgx_encl_test_and_clear_young_cb,
-+	.walk_lock	= PGWALK_RDLOCK,
-+};
-+
- /**
-  * sgx_encl_test_and_clear_young() - Test and reset the accessed bit
-  * @mm:		mm_struct that is checked
-@@ -1148,8 +1146,8 @@ int sgx_encl_test_and_clear_young(struct mm_struct *mm,
- 	if (encl != vma->vm_private_data)
- 		return 0;
- 
--	ret = apply_to_page_range(vma->vm_mm, addr, PAGE_SIZE,
--				  sgx_encl_test_and_clear_young_cb, vma->vm_mm);
-+	ret = walk_page_range_vma(vma, addr, addr + PAGE_SIZE,
-+				  &sgx_encl_test_and_clear_young_ops, NULL);
- 	if (ret < 0)
- 		return 0;
- 
-
-base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
--- 
-2.56.1
-
+I'd really appreciate if you would stop sending things like this.
