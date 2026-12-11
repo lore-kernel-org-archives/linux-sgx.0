@@ -1,84 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245571;
-	b=BsSPTWGV7oil7GL5FwOVCIdbmrT5cCoNQTegII3o516e1wyGmj6W+9Uw+wgrY1eLE7qV
-	 wrBP5bSYyQaAiNPbbJQ9WLNKVciP/T6XXRsCt+G7YGyREWWRdRD1BeI+jZbTzs+cSyYEV
-	 rKDWl9zD0dyFWtYShWsLabtVysWeKk5f0xfEJW8U4tlni19N3Kugx+c57laBIy9Gtliu/
-	 ZDajaFdSEH5eW7P93vJ94IxLB1hLNfnCCRID3Shchd9SpVcirZVabqp23qBXSQYzv+q6i
-	 0QhCsOXqLJlBFzTLYLAduULqxVOGjGN6wMBdX6TWJoG+mUqsBG3k61/BIKUnbX9I3kg==
+	t=1796971636;
+	b=PnvzChdhsVHBm/DBRRxyDz3NT2khProgA07RXY6hZAkaL2bpukC+Xfw9lHdzr4TJQyfd
+	 0HnmdoOnnQIRncEUVVk1FWftomix7GyH8x9zuWBst9u7ewoe/9Xs9FjJgsXrDVuFBiUUu
+	 mmwEo9O1LLpzA8zQPOc3OYypc4YWyT7u43sj3zjOW+UGTvJtWmtCIjJUsnQRhumbvXz7p
+	 ZPQAutxg/bohltuZ3lEx8JR17z526g6Sw4Jo/3XNIIDk8vmaAEabdepj8FEUv0V09ihL/
+	 uJWZGKgPtfwtdZ58mZcm55FmXgcGyTLSDqhPkiFGxQxTHI/PN0g05X2dkdt4M02GlmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245571;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
-	b=EWXDtd6Cg0qmRv/mimGfsrKSHTHrM1KzgI33O4gQIatU0ZKxyZcGa/W4v/hzsMS5ztQ9
-	 aAajV+WjgFqBl4mk+JBU4Nd6NdNQbhsPVB2YXqcTj7eZRbHqaroBfoMe67K2mLjzQAbW/
-	 CiS/MP77AXG9jA6FlAtS2n2akbtMw7+kLJkhJISpeNZ6qwwoz8fdPV3Jf0iLchGu0SIUs
-	 oNVAUlRnaCR71x8XoaCi2Wk7VLBEhIL9sVtw/eiJA5/QnekpdhHYuye+j99yI5247tHPE
-	 aTBF/R3TEV6dxaAC0yDpBtmcn1DJLGGUVTe4jEnYA94UCeuswVe7tT9+j2SECbyme6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971636;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
+	b=BgIQ6lVAj6rPjkLG3DVoGQV/o3XuiMwuFX12eC63X4ibm7ckzkki1kbsSJng4gpnd6RO
+	 ASSSJzKNm0/H0v8B4IDTyyTeb8fo9tAUb2vIq3Sca4/zfFeTT2Ba6qs2ybCkYKHN8WPxa
+	 sQE5Lb3QgtXqh7S34owUlp0QSSnvjlJCAfOJVwxO+B2rXbaO+xAAK9q9/H+82aYbIinHo
+	 r41qlvLM5b+hFZsyv1hDuIe8m5vtFiPQdXuMe13AKuJpJ9sNwF9/yKdHUjzLUezJyP+p6
+	 GKs/prwiG5ma7hegca8/pib2KitdU26NFsApcJCygTrN8yzzopJdkY3LcaD4Hesaldw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS+4WfHU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RsoGH29H;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AD7606A322;
-	Wed,  2 Dec 2026 21:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65347606A31D
+	for <linux-sgx@vger.kernel.org>; Fri, 11 Dec 2026 06:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65347606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS+4WfHU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42EDD1F0089C;
-	Wed,  2 Dec 2026 21:05:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245571;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PS+4WfHUp8ljOXns8PqbGCG5n1Fn9HD7kETdXjFgh1D0uf8O+rV4HPaP//EQwil2f
-	 bNvwVXKTtY5ZKNsNROHupHrZxIO2wKK13gWDYM1d8fE6+nBd+o3tvNB2HH/pNTyd/t
-	 Hpc9zoUeKIHN2Z4J3XS7/7M+YVcyNc1MbHd2+v+0EGKOt2JDY8Rm7glri44aJAyauQ
-	 1K3K1zR1eVxow1bUjzGN90RYnPtU+B2lT5zETITx3BGABidi3da3LedHUT25LJMfq0
-	 vuyvLvykftM1gUyl/qtGI4tXpaRi//I4y25x9zMxF9TwI8sXueo0KD1qt66zaVL6Aw
-	 89Fhua5zosOhQ==
-Date: Wed, 2 Dec 2026 21:05:53 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axCIH8JzS6jRtFtg@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
- <axAEv-44Uw5tOsBE@gremlin>
- <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
- <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RsoGH29H
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso2986497b3.2
+        for <linux-sgx@vger.kernel.org>; Thu, 10 Dec 2026 22:47:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796971635; x=1797576435; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
+        b=RsoGH29HAhZZCIO5vcYYlSAFbUAiiYvsB78h4tSbXLVdUof6IlPC6FHKkNW7pplNRE
+         ZQU7kPoFYInxoK7w7MPIRQBnM63Yw+dXIiK5nDTIs79giRWWP3z6RrEwltFHmUDmN9I+
+         U5GOUDcdHdAbbP0OS5kGx84VyZ/g8aP/lTC5E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796971635; x=1797576435;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Qvy/R5w8zmddfRdjO4OGKUCixFH7Gfa7BU3bZuLdDYg=;
+        b=txC3uobrrgCdWWqvizZKTbGrE+n7q87ybtqwemST2guvFnrVj7LcRQOJgSQ3U5UUN4
+         iMYGq2Iz30V2Yr/c09Mdmynq/9kQaa24ejDydqxnvraUN0oRtU74d4t69zMFkcsUIXmH
+         k44+sY5SZZ2n+Nlza/bcSI+4A/fgKSWNKYGCzlJNqOqIzCx2XnADUpLfxHPSfUe3MXtq
+         JxH1tidSnIjGVBdhLuM+6F0cJc/qkxojCkgwWQdCLJbl+GhZropZ7Of848nBjVJHMY/r
+         GtB2fURBJih9HxUjU+jpIt6ve1VWRvR+zLS9C5OdFn5tNZuEREfOJAmaM28qUwj6Q2dH
+         Rv8Q==
+X-Forwarded-Encrypted: i=1; AL+hErEh0nSMWjfTd+SzEgsuj0DUnuS7Ls/G9EinGUOw/0XP3WkQadhLodEaBveQUQa/C3lCo58ErkxTwzI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95SZ8Sw/gZjk6gvhxTWRtrXbPkYLBBUBjnUxZPy8HhRIMEgZ6T
+	h1XcCTowpo3mrn3wSptgYQf7A+56P/6RRpYS16kZjrYBjdbLNFKEmOiLZGclCrJkRew=
+X-Gm-Gg: AZFdTZfQ+qmYXBAuPvMKRKAulu+f1pA5QTyhtfrw0RgaAnKJT1/kqtXW7Cxr2TyJje4
+	PZdzpcaoYsYzIPEOSKS07CSoFtXuglWK8hXjFMINtZeS3Ok1QhFhN9v2Jy30IU5tlVHgCLCILPW
+	gJ37e7TXIhRMgbvO3xsceR+vRoVfHeZkLxJKNo3AfjBgaSAsjnjDCDLnNNSSnt9SJL+dYwejLNo
+	rIrr0iNaJT2Sjb+GfB5a7HZhyfIxHuPm/0ZNk/lPSDL9MPtwkY9wuRH0w1tYpLX1rmKRt42+aRh
+	FEWX1/jyKV40wepF/lDM+nE7z7eMuFrZ1Tmeuoplc5Rz4AbNVw/RAF/tDGTynKnr1MHo7+gGejj
+	2wdtEZTLXkbI2lqLUL+vjhiNOwZbTkXzjwHPInLSfCbKvYd4pyEImW31cAGC4MolX5VqqvbAd6M
+	VhDePg9Ua5lbisKgmDsWO9LviMvzDpRT2stl/pODPCzbKhpmRqy42QdazG2OnrU+pGDcJvrVgSl
+	v4rcQWJ/lCf287D3Q2GH4vi7vh4seWlESJUjcZHYd+ZvUKPmzcpMy2Lq98fQC65jQFmvGshkn3u
+	sG8XZWup6s1pFrxiicqlqiRSvp7hYD6nRiO1q6bz8MvqeUFSehEt+sSSsi8eFkXmlBSvB6ZSc8z
+	hc4RVTML04y5ekoV0qke1UmkvZx1HCvMw/EGA5U31jhrJIwwWxGCk/e8ixwZgN05mIdZiz+xfT7
+	FKaz19ObO0V4XJZS9IoQ4viHAwtMDt0kRsUX84Lk2/j4b7xOKFcj9dmU4MHuv3+kteGsqgsYoOl
+	6CXMwZ+GYv/KQ8pQNw8
+X-Received: by 2002:a05:690c:dc8:b0:8b3:527b:d18f with SMTP id 00721157ae682-8b75ea81a88mr10012207b3.11.1796971635287;
+        Thu, 10 Dec 2026 22:47:15 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea5ff50sm6834687b3.4.2026.12.10.22.47.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 22:47:13 -0800 (PST)
+Date: Fri, 11 Dec 2026 01:47:10 -0500
+Message-ID: <d4e9284c8f2d445090054650cd1639ccf144c2f2.1796971445.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] x86/sgx: use the page walk API in
+ sgx_encl_test_and_clear_young()
+To: Jarkko Sakkinen <jarkko@kernel.org>,
+    Thomas Gleixner <tglx@kernel.org>,
+    Ingo Molnar <mingo@redhat.com>,
+    Borislav Petkov <bp@alien8.de>,
+    x86@kernel.org
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+    "H. Peter Anvin" <hpa@zytor.com>,
+    linux-sgx@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    "David Hildenbrand (Arm)" <david@kernel.org>,
+    "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+    linux-mm@kvack.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-sgx@vger.kernel.org
 List-Id: <linux-sgx.vger.kernel.org>
 List-Post: <mailto:linux-sgx@vger.kernel.org>
@@ -88,69 +105,93 @@ List-Unsubscribe: <mailto:linux-sgx+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sgx+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Wed, Dec 02, 2026 at 04:04:18PM -0500, Paul Moore wrote:
-> On Wed, Dec 2, 2026 at 11:47 AM Andrew Morton <akpm@linux-foundation.org> wrote:
-> > On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-> > > On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> > > > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> > > > >
-> > > > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > > > > policy and status files.
-> > > > >
-> > > > > The policy file only sets VMA flags and operations. The status file remaps
-> > > > > a single page, so use the PFN remap mmap action to do so.
-> > > > >
-> > > > > Acked-by: Paul Moore <paul@paul-moore.com>
-> > > > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > > > > ---
-> > > > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> > > > >  1 file changed, 11 insertions(+), 13 deletions(-)
-> > > >
-> > > > Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> > > > just merged it into the selinux/dev branch.  If you are merging this
-> > > > via another route let me know so I can drop it.
-> > >
-> > > Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-> > > you can keep this in your tree?
-> > >
-> > > Andrew?
-> >
-> > Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
-> > and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
-> > merged into selinux/dev".
-> >
-> > - assumes that the patches weren't dependent on other things in that
-> >   series
-> >
-> > - assumes that Paul doesn't lose the patch ;) Not a very trusting
-> >   soul, sorry.
-> >
-> > Traditionally when this happens I hang on to the mm.git copy until broonie
-> > says "duplicate!", just to make sure it's safe.  I'll come up with a
-> > less disruptive way of doing this check-it-didnt-get-lost thing.
->
-> I'm sure Andrew sent an email when he merged the patches into his
-> tree, but I didn't see any comments in the patchwork series saying
-> they had been picked up so I merged them last night while trying to
-> make a dent in the review backlog.  My apologies for the confusion.
->
-> Regardless, both are now in the selinux/dev branch and will be sent up
-> to Linus during the next merge window.  Please note the small tweak to
-> the selinuxfs/mmap patch's subject line.
->
-> 7826de2fcd50 selinux: convert selinuxfs mmap hooks to mmap_prepare
-> cae5ac463902 selinux: convert VMA flag tests to use vma_flags_t
+sgx_encl_test_and_clear_young() uses apply_to_page_range() to find the
+PTE for one enclave page and tests and clears the Accessed bit from it.
 
-LGTM and thanks very much for taking these :)
+This is pretty wasteful given an enclave page which has been added but
+not yet accessed through that mm may not have that yet, so
+sgx_reclaimer_age() ends up allocating page tables just to find out that
+the page is not young.
 
->
-> --
-> paul-moore.com
+apply_to_page_range() is also an interface which we want to unexport and
+eventually get rid of, and the page walk API already does everything
+which is needed here.
 
---
-Cheers, Lorenzo
+So let's use walk_page_range_vma() instead.
+
+Also while we're here, for a young page the function now returns 1 as
+the kernel doc says, it used to return _PAGE_ACCESSED. Callers don't
+care, but it seemed worth cleaning up.
+
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+I don't immediately have a machine with SGX easily to hand so to check the
+conversion I ran sgx_encl_test_and_clear_young() and sgx_vma_fault() in a
+VM against a VMA set up like how sgx_mmap() does it, with an ordinary page
+behind it in place of an EPC page. Testing on real SGX definitely
+appreciated.
+
+ arch/x86/kernel/cpu/sgx/encl.c | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/arch/x86/kernel/cpu/sgx/encl.c b/arch/x86/kernel/cpu/sgx/encl.c
+index 3f0222d10f6e..38d96e06eb82 100644
+--- a/arch/x86/kernel/cpu/sgx/encl.c
++++ b/arch/x86/kernel/cpu/sgx/encl.c
+@@ -4,6 +4,7 @@
+ #include <linux/lockdep.h>
+ #include <linux/mm.h>
+ #include <linux/mman.h>
++#include <linux/pagewalk.h>
+ #include <linux/shmem_fs.h>
+ #include <linux/suspend.h>
+ #include <linux/sched/mm.h>
+@@ -1109,20 +1110,17 @@ void sgx_encl_put_backing(struct sgx_backing *backing)
+ }
+ 
+ static int sgx_encl_test_and_clear_young_cb(pte_t *ptep, unsigned long addr,
+-					    void *data)
++					    unsigned long next,
++					    struct mm_walk *walk)
+ {
+-	pte_t pte;
+-	int ret;
+-
+-	ret = pte_young(*ptep);
+-	if (ret) {
+-		pte = pte_mkold(*ptep);
+-		set_pte_at((struct mm_struct *)data, addr, ptep, pte);
+-	}
+-
+-	return ret;
++	return ptep_test_and_clear_young(walk->vma, addr, ptep);
+ }
+ 
++static const struct mm_walk_ops sgx_encl_test_and_clear_young_ops = {
++	.pte_entry	= sgx_encl_test_and_clear_young_cb,
++	.walk_lock	= PGWALK_RDLOCK,
++};
++
+ /**
+  * sgx_encl_test_and_clear_young() - Test and reset the accessed bit
+  * @mm:		mm_struct that is checked
+@@ -1148,8 +1146,8 @@ int sgx_encl_test_and_clear_young(struct mm_struct *mm,
+ 	if (encl != vma->vm_private_data)
+ 		return 0;
+ 
+-	ret = apply_to_page_range(vma->vm_mm, addr, PAGE_SIZE,
+-				  sgx_encl_test_and_clear_young_cb, vma->vm_mm);
++	ret = walk_page_range_vma(vma, addr, addr + PAGE_SIZE,
++				  &sgx_encl_test_and_clear_young_ops, NULL);
+ 	if (ret < 0)
+ 		return 0;
+ 
+
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+-- 
+2.56.1
+
